@@ -1,0 +1,27 @@
+# pixi environment for building, running and installing ftsk-tui (the compiler and fpm
+# come from conda-forge). fpm fetches ftsk (a dependency in fpm.toml) from its
+# repository.
+# Tasks: `pixi run build`, `pixi run tui`,
+# `pixi run install [prefix]` (default ~/.local) and `pixi run update`.
+
+[workspace]
+name      = "ftsk-tui"
+channels  = ["conda-forge"]
+platforms = ["linux-64", "linux-aarch64", "osx-64", "osx-arm64"]
+
+[dependencies]
+gfortran = "15.*"
+fpm      = ">=0.13.0,<0.14"
+git      = "*"             # fpm fetches json-fortran (a dependency of ftsk) with git
+
+[tasks]
+# fetch (or refresh) the dependencies of the fpm package (ftsk from its repository)
+update  = "fpm update"
+# optimised build
+build   = { cmd = "fpm build --profile release", depends-on = ["update"] }
+# run the program
+tui     = { cmd = "fpm run --profile release --", depends-on = ["update"] }
+# build, then copy the program to <prefix>/bin (e.g. `pixi run install /usr/local`).
+# The program finds the Fortran runtime through the rpath of this pixi environment,
+# so keep the folder.
+install = { cmd = "fpm install --profile release --prefix {{ prefix }}", depends-on = ["build"], args = [{ arg = "prefix", default = "$HOME/.local" }] }
