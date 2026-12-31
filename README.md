@@ -256,7 +256,7 @@ The creation of `ftsk-tui` was LLM supported.
 `FTSK-TUI` currently work on Linux distributions and macOS.
 
 
-### Technology
+## <span style="color:#734f96">Technology</span>
 
 Modern `Fortran`, [json-fortran](https://github.com/jacobwilliams/json-fortran), [Fortran Package Manager](https://github.com/fortran-lang/fpm)
 
